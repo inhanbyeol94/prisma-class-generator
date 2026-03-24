@@ -96,7 +96,7 @@ npx prisma generate
 
 ---
 
-## 📊 타입 매핑 규칙 (Type Mapping)
+## 타입 매핑 규칙 (Type Mapping)
 
 Prisma 스키마의 필드 타입이 각각 어떤 TypeScript 타입과 데코레이터로 변환되는지 보여주는 매핑 테이블입니다. (`Model`은 순수 타입과 Swagger만, `DTO`는 검증/변환 데코레이터까지 모두 포함하여 생성됩니다.)
 
