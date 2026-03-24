@@ -1,0 +1,19 @@
+# 빌드된 dist 디렉토리 외의 원본 소스코드는 배포하지 않습니다.
+src/
+tsconfig.json
+
+# 테스트용 Prisma 스키마 및 설정 제외
+prisma/
+prisma.config.ts
+
+# 패키지 매니저 및 버전 관리 제외
+node_modules/
+.npmignore
+.gitignore
+
+# 개인 개발 환경 및 에이전트 설정 제외
+.agents/
+.vscode/
+.idea/
+.DS_Store
+*.log

@@ -1,0 +1,35 @@
+{
+  "name": "@inhanbyeol/prisma-class-generator",
+  "version": "1.0.1",
+  "description": "",
+  "main": "dist/main.js",
+  "bin": "dist/main.js",
+  "files": [
+    "dist",
+    "README.md",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "deploy": "npm publish --access public"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.27.0",
+  "devDependencies": {
+    "@nestjs/swagger": "^11.2.6",
+    "@prisma/client": "^7.5.0",
+    "@types/node": "^25.5.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "prisma": "^7.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  },
+  "dependencies": {
+    "@prisma/generator-helper": "^7.5.0"
+  }
+}
