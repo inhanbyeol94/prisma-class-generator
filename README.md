@@ -94,6 +94,26 @@ npx prisma generate
 | **`prismaClientPath`** | `../../database/prisma/client` | 생성된 파일에서 `Prisma` 및 `$Enums` 객체를 import 해올 때 사용할 기본 경로입니다. |
 | **`exportBarrel`** | `"false"` | `"true"` 지정 시, 생성된 파일들을 하나로 묶어 export하는 `*-export.ts` 배럴 파일이 만들어집니다. |
 
+---
+
+## 📊 타입 매핑 규칙 (Type Mapping)
+
+Prisma 스키마의 필드 타입이 각각 어떤 TypeScript 타입과 데코레이터로 변환되는지 보여주는 매핑 테이블입니다. (`Model`은 순수 타입과 Swagger만, `DTO`는 검증/변환 데코레이터까지 모두 포함하여 생성됩니다.)
+
+| Prisma 타입 | TS 타입 (Model / DTO) | Swagger (`@ApiProperty`) | 검증 데코레이터 (Validator) | 변환 데코레이터 (Transformer) |
+| :--- | :--- | :--- | :--- | :--- |
+| **`String`** | `string` | `{ type: String }` | `@IsString()`, (필수 시 `@IsNotEmpty()`) | `@Type(() => String)` |
+| **`Int`** | `number` | `{ type: Number }` | `@IsInt()` | `@Type(() => Number)` |
+| **`Float`** | `number` | `{ type: Number }` | `@IsNumber()` | `@Type(() => Number)` |
+| **`Boolean`** | `boolean` | `{ type: Boolean }` | Custom (`isBooleanName`) | - |
+| **`DateTime`** | `Date` | `{ type: Date }` | `@IsDate()` | `@Type(() => Date)` |
+| **`Decimal`** | `Prisma.Decimal` | `{ type: String, example: '0' }` | Custom (`isDecimalName`) | Custom (`decimalTransformName`) |
+| **`BigInt`** | `bigint` | `{ type: String }` | Custom (`isBigIntName`) | Custom (`bigIntTransformName`) |
+| **`Enum`** | `string` | `{ enum: $Enums... }` | `@IsEnum($Enums...)` | `@Type(() => String)` |
+| **배열 `[]`** | `Type[]` | `{ ..., isArray: true }` | `@IsArray()`, (각 데코레이터에 `{ each: true }` 추가) | `@Transform()` (단일 값 입력 시 배열로 강제 변환 처리 추가) |
+
+> **참고:** `BigInt`와 `Decimal` 타입은 기본 JSON 시리얼라이즈 시 문제가 발생하기 쉬워, Swagger 상에서는 편의성 및 데이터 손실 방지를 위해 `{ type: String }`으로 매핑됩니다.
+
 ### 2. 네이밍 컨벤션 설정 (`class` & `file`)
 | 옵션명 | 기본값 | 설명 |
 | :- | :- | :- |

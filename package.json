@@ -1,6 +1,6 @@
 {
   "name": "@inhanbyeol/prisma-class-generator",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "description": "",
   "main": "dist/main.js",
   "bin": "dist/main.js",
@@ -17,6 +17,10 @@
   },
   "keywords": [],
   "author": "",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/inhanbyeol94/prisma-class-generator.git"
+  },
   "license": "ISC",
   "packageManager": "pnpm@10.27.0",
   "devDependencies": {
